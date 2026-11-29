@@ -71,7 +71,7 @@ export function Navbar({
 
         <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
           <a
-            href="/project_report.html?edit=1"
+            href={`${import.meta.env.BASE_URL}project_report.html?edit=1`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-lg border border-blue-300 bg-blue-50 px-2.5 py-1.5 text-xs font-semibold text-blue-800 hover:bg-blue-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
@@ -83,7 +83,7 @@ export function Navbar({
           </a>
 
           <a
-            href="/api/report/download"
+            href={`${import.meta.env.BASE_URL}BTech_3rd_Sem_Full_Stack_Project_Report_Shaik_Taheer.pdf`}
             download="BTech_3rd_Sem_Full_Stack_Project_Report_Shaik_Taheer.pdf"
             className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
             title="Download complete B.Tech 3rd Sem Project Report PDF"
@@ -147,7 +147,7 @@ export function Navbar({
               );
             })}
             <a
-              href="/project_report.html?edit=1"
+              href={`${import.meta.env.BASE_URL}project_report.html?edit=1`}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-2 flex items-center gap-2 rounded-lg bg-blue-50 border border-blue-200 px-3 py-2.5 text-sm font-semibold text-blue-800 hover:bg-blue-100 transition-colors"
@@ -156,7 +156,7 @@ export function Navbar({
               <span>Edit Project Report (Online Editor)</span>
             </a>
             <a
-              href="/api/report/download"
+              href={`${import.meta.env.BASE_URL}BTech_3rd_Sem_Full_Stack_Project_Report_Shaik_Taheer.pdf`}
               download="BTech_3rd_Sem_Full_Stack_Project_Report_Shaik_Taheer.pdf"
               className="flex items-center gap-2 rounded-lg bg-emerald-50 border border-emerald-200 px-3 py-2.5 text-sm font-semibold text-emerald-800 hover:bg-emerald-100 transition-colors"
             >

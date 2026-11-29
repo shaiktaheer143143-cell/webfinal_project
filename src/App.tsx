@@ -164,7 +164,7 @@ export default function App() {
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <a
-              href="/project_report.html?edit=1"
+              href={`${import.meta.env.BASE_URL}project_report.html?edit=1`}
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold text-blue-700 hover:text-blue-900 underline"
@@ -172,7 +172,7 @@ export default function App() {
               Edit Report Online
             </a>
             <a
-              href="/BTech_3rd_Sem_Full_Stack_Project_Report_Shaik_Taheer.pdf"
+              href={`${import.meta.env.BASE_URL}BTech_3rd_Sem_Full_Stack_Project_Report_Shaik_Taheer.pdf`}
               download="BTech_3rd_Sem_Full_Stack_Project_Report_Shaik_Taheer.pdf"
               className="font-medium text-emerald-700 hover:text-emerald-900 underline"
             >
@@ -186,7 +186,7 @@ export default function App() {
               Export Word (.doc)
             </a>
             <a
-              href="/project_report.html"
+              href={`${import.meta.env.BASE_URL}project_report.html`}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-slate-900"

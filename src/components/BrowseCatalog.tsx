@@ -89,7 +89,7 @@ export function BrowseCatalog({
 
         <div className="relative min-h-[220px] overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 lg:col-span-5">
           <img
-            src="/src/assets/images/campus_hero_desk_1795888452545.jpg"
+            src={`${import.meta.env.BASE_URL}src/assets/images/campus_hero_desk_1795888452545.jpg`}
             alt="Sai University sunlit campus student commons atrium"
             referrerPolicy="no-referrer"
             className="h-full w-full object-cover"
