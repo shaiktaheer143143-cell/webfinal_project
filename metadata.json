@@ -1,0 +1,6 @@
+{
+  "name": "Sai University Campus Lost & Found Portal",
+  "description": "Full-stack campus lost and found recovery portal for Sai University students and administrators with item reporting, smart duplicate alerts, claim verification, and moderation analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

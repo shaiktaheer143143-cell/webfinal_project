@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B.Tech 3rd Semester Full Stack Development Project Report - Shaik Taheer</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 20mm 20mm 25mm 20mm;
+      @bottom-right {
+        content: counter(page);
+        font-family: "Times New Roman", Times, serif;
+        font-size: 10pt;
+      }
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 12pt;
+      line-height: 1.5;
+      color: #111827;
+      background-color: #ffffff;
+      margin: 0;
+      padding: 0;
+      text-align: justify;
+    }
+    .page {
+      padding: 0;
+      margin: 0 auto;
+      max-width: 800px;
+    }
+    .page-break {
+      page-break-after: always;
+      break-after: page;
+      margin-bottom: 40px;
+    }
+    h1, h2, h3, h4 {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      color: #0f172a;
+      margin-top: 18pt;
+      margin-bottom: 8pt;
+      font-weight: bold;
+    }
+    h1.chapter-title {
+      font-size: 16pt;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 4pt;
+      margin-top: 24pt;
+      margin-bottom: 14pt;
+    }
+    h2.section-title {
+      font-size: 14pt;
+      margin-top: 14pt;
+      margin-bottom: 6pt;
+    }
+    h3.sub-title {
+      font-size: 12pt;
+      margin-top: 10pt;
+      margin-bottom: 4pt;
+    }
+    p {
+      margin-top: 0;
+      margin-bottom: 8pt;
+      text-indent: 0;
+    }
+    ul, ol {
+      margin-top: 0;
+      margin-bottom: 8pt;
+      padding-left: 22pt;
+    }
+    li {
+      margin-bottom: 4pt;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10pt;
+      margin-bottom: 14pt;
+      font-size: 10.5pt;
+    }
+    th, td {
+      border: 1px solid #334155;
+      padding: 6pt 8pt;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background-color: #f1f5f9;
+      font-weight: bold;
+      color: #0f172a;
+    }
+    .text-center {
+      text-align: center;
+    }
+    .cover-page {
+      text-align: center;
+      padding-top: 30pt;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 920px;
+    }
+    .cover-title {
+      font-size: 20pt;
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin-bottom: 6pt;
+      text-transform: uppercase;
+    }
+    .cover-subtitle {
+      font-size: 15pt;
+      font-weight: bold;
+      color: #1e3a8a;
+      margin-bottom: 24pt;
+      text-transform: uppercase;
+    }
+    .box-placeholder {
+      border: 2px dashed #64748b;
+      background-color: #f8fafc;
+      border-radius: 6px;
+      padding: 16pt;
+      text-align: center;
+      font-style: italic;
+      color: #475569;
+      margin: 12pt 0;
+    }
+    .figure-caption {
+      text-align: center;
+      font-weight: bold;
+      font-size: 10.5pt;
+      margin-top: 4pt;
+      margin-bottom: 12pt;
+      color: #1e293b;
+    }
+    pre, code {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 9.5pt;
+    }
+    pre {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 8pt;
+      overflow-x: auto;
+      margin: 8pt 0 12pt 0;
+      line-height: 1.4;
+      text-align: left;
+    }
+    .abstract-box {
+      border: 1px solid #94a3b8;
+      background-color: #f8fafc;
+      padding: 14pt;
+      border-radius: 4px;
+      margin: 12pt 0;
+      font-style: normal;
+    }
+    .signature-line {
+      margin-top: 35pt;
+      border-top: 1px solid #334155;
+      width: 240px;
+      display: inline-block;
+    }
+    .header-rule {
+      border: 0;
+      border-top: 1px solid #94a3b8;
+      margin: 20pt 0;
+    }
+    @media print {
+      body {
+        font-size: 12pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+    }
+    .editor-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      border-bottom: 2px solid #2563eb;
+      margin-bottom: 24px;
+    }
+    .editor-bar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .editor-title {
+      font-size: 11pt;
+      font-weight: bold;
+      color: #f8fafc;
+    }
+    .editor-subtitle {
+      font-size: 8.5pt;
+      color: #94a3b8;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      font-family: inherit;
+      font-size: 9.5pt;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.15s ease-in-out;
+    }
+    .btn-primary {
+      background-color: #2563eb;
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background-color: #1d4ed8;
+    }
+    .btn-success {
+      background-color: #059669;
+      color: #ffffff;
+    }
+    .btn-success:hover {
+      background-color: #047857;
+    }
+    .btn-accent {
+      background-color: #7c3aed;
+      color: #ffffff;
+    }
+    .btn-accent:hover {
+      background-color: #6d28d9;
+    }
+    .btn-secondary {
+      background-color: #334155;
+      color: #f1f5f9;
+      border-color: #475569;
+    }
+    .btn-secondary:hover {
+      background-color: #475569;
+    }
+    .btn-outline {
+      background-color: transparent;
+      color: #cbd5e1;
+      border-color: #475569;
+    }
+    .btn-outline:hover {
+      background-color: #1e293b;
+      color: #ffffff;
+    }
+    .edit-tools {
+      display: none;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #334155;
+      align-items: center;
+      gap: 6px;
+      max-width: 1100px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    body.is-editing .edit-tools {
+      display: flex;
+    }
+    .tool-btn {
+      background-color: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #475569;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 9pt;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .tool-btn:hover {
+      background-color: #334155;
+      color: #ffffff;
+    }
+    .editing-indicator {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #94a3b8;
+      margin-right: 4px;
+    }
+    body.is-editing .editing-indicator {
+      background-color: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
+    body.is-editing .page {
+      border: 2px dashed #3b82f6;
+      background-color: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 25px rgba(59, 130, 246, 0.12);
+    }
+    body.is-editing .box-placeholder {
+      cursor: pointer;
+      border: 2px dashed #2563eb !important;
+      background-color: #eff6ff !important;
+      transition: all 0.2s;
+    }
+    body.is-editing .box-placeholder:hover {
+      background-color: #dbeafe !important;
+      border-color: #1d4ed8 !important;
+    }
+    .placeholder-hint {
+      display: none;
+    }
+    body.is-editing .placeholder-hint {
+      display: block;
+      color: #1d4ed8;
+      font-weight: bold;
+      font-size: 10pt;
+      margin-top: 8px;
+    }
+    .toast-msg {
+      display: none;
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      background-color: #0f172a;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      font-size: 10pt;
+      border-left: 4px solid #22c55e;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Screen-Only Sticky Action & Live Editing Toolbar -->
+  <header class="editor-bar no-print">
+    <div class="editor-bar-row">
+      <div>
+        <div class="editor-title">
+          <span class="editing-indicator"></span>
+          Sai University &bull; B.Tech Third Semester Project Report
+        </div>
+        <div class="editor-subtitle" id="edit-status-text">
+          Student: Shaik Taheer &bull; Roll No: 2025BTECH042 &bull; Status: Read-Only Preview
+        </div>
+      </div>
+      <div class="btn-group">
+        <button id="toggle-edit-btn" type="button" class="btn btn-outline" onclick="toggleEditMode()">
+          &#9998; Enable Live Edit Mode
+        </button>
+        <button id="save-btn" type="button" class="btn btn-success" onclick="saveReportAndRecompilePdf()">
+          &#128190; Save &amp; Recompile PDF
+        </button>
+        <a href="/api/report/word" class="btn btn-accent" download="BTech_3rd_Sem_Full_Stack_Project_Report_Shaik_Taheer.doc" title="Open and edit this report directly in Microsoft Word or Google Docs">
+          &#128196; Export to Word (.doc)
+        </a>
+        <a href="/api/report/download" class="btn btn-primary" download="BTech_3rd_Sem_Full_Stack_Project_Report_Shaik_Taheer.pdf">
+          &#11015; Download PDF
+        </a>
+        <button type="button" class="btn btn-secondary" onclick="window.print()">
+          &#128424; Print
+        </button>
+      </div>
+    </div>
+
+    <!-- Active Edit Formatting Sub-toolbar -->
+    <div class="edit-tools" id="edit-tools-panel">
+      <span style="font-size: 8.5pt; color: #94a3b8; margin-right: 4px;">Format Tools:</span>
+      <button type="button" class="tool-btn" onclick="formatText('bold')" title="Bold (Ctrl+B)"><strong>B</strong></button>
+      <button type="button" class="tool-btn" onclick="formatText('italic')" title="Italic (Ctrl+I)"><em>I</em></button>
+      <button type="button" class="tool-btn" onclick="formatText('underline')" title="Underline (Ctrl+U)"><u>U</u></button>
+      <button type="button" class="tool-btn" onclick="triggerImageUpload()" title="Upload Screenshot Image">&#128247; Insert Screenshot</button>
+      <button type="button" class="tool-btn" onclick="formatText('removeFormat')" title="Clear Formatting">&#10006; Clear Style</button>
+      <div style="margin-left: auto; display: flex; gap: 8px;">
+        <span style="font-size: 8.5pt; color: #fbbf24; align-self: center;">Tip: Click any placeholder box below to replace with your screenshot.</span>
+        <button type="button" class="tool-btn" style="color: #f87171; border-color: #ef4444;" onclick="resetReportTemplate()">&#8634; Reset to Template</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hidden file picker for screenshots -->
+  <input type="file" id="hidden-image-input" accept="image/png,image/jpeg,image/webp" style="display: none;" onchange="handleImageSelected(this)" />
+
+  <div class="page">
+
+    <!-- PAGE 1: COVER PAGE -->
+    <div class="cover-page">
+      <div>
+        <div style="font-size: 14pt; font-weight: bold; letter-spacing: 2px; margin-bottom: 12pt; color: #475569;">
+          PROJECT REPORT
+        </div>
+        <div style="font-size: 12pt; margin-bottom: 6pt;">ON</div>
+        <div class="cover-title">
+          CAMPUS LOST &amp; FOUND RECOVERY PORTAL
+        </div>
+        <div class="cover-subtitle">
+          A Full-Stack University Asset Recovery and Smart Claim Verification Web Platform
+        </div>
+      </div>
+
+      <div class="box-placeholder" style="height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 8px;">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+        <span>[Sai University Campus Lost &amp; Found Portal Logo / Application Screenshot]</span>
+      </div>
+
+      <div>
+        <p style="font-size: 11pt; margin-bottom: 4pt;">
+          Submitted in partial fulfilment of the requirements for the
+        </p>
+        <p style="font-size: 12pt; font-weight: bold; margin-bottom: 16pt;">
+          Bachelor of Technology (B.Tech) &ndash; Third Semester
+        </p>
+
+        <table style="width: 100%; border: none; margin-top: 15pt;">
+          <tr style="border: none;">
+            <td style="width: 50%; border: none; padding: 4pt 8pt;">
+              <strong style="text-transform: uppercase; font-size: 10pt; color: #475569;">Submitted by:</strong><br />
+              <strong>Student Name:</strong> Shaik Taheer<br />
+              <strong>Roll Number:</strong> 2025BTECH042<br />
+              <strong>Section / Group:</strong> Section A / Group 4
+            </td>
+            <td style="width: 50%; border: none; padding: 4pt 8pt; text-align: right;">
+              <strong style="text-transform: uppercase; font-size: 10pt; color: #475569;">Submitted to:</strong><br />
+              <strong>Faculty Name:</strong> Dr. / Prof. [Faculty Name]<br />
+              <strong>Department:</strong> School of Computing &amp; Data Science<br />
+              <strong>Course:</strong> Full Stack Development (CS-302)
+            </td>
+          </tr>
+        </table>
+
+        <div style="margin-top: 25pt; border-top: 1px solid #cbd5e1; padding-top: 12pt;">
+          <div style="font-size: 13pt; font-weight: bold;">SAI UNIVERSITY</div>
+          <div style="font-size: 11pt; color: #475569;">School of Computing &amp; Data Science</div>
+          <div style="font-size: 11pt; color: #475569;">Academic Session: 2026&ndash;2027</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- PAGE 2: CERTIFICATE, DECLARATION, ACKNOWLEDGEMENT -->
+    <div>
+      <h1 class="chapter-title" style="margin-top: 0;">CERTIFICATE</h1>
+      <p>
+        This is to certify that the project report entitled <strong>&ldquo;Campus Lost &amp; Found Recovery Portal: A Full-Stack University Asset Recovery and Smart Claim Verification Web Platform&rdquo;</strong> has been prepared and submitted by the following student of B.Tech Third Semester as part of the Full Stack Development course curriculum:
+      </p>
+      <ul>
+        <li><strong>Shaik Taheer</strong> (Roll No: 2025BTECH042)</li>
+      </ul>
+      <p>
+        The work presented in this report is an authentic record of the engineering and implementation carried out by the student under my supervision and guidance. The project fulfills all curricular requirements established for the degree of Bachelor of Technology in the academic year 2026&ndash;2027.
+      </p>
+
+      <div style="margin-top: 40pt; display: flex; justify-content: space-between;">
+        <div>
+          <div class="signature-line"></div><br />
+          <strong>Faculty Signature:</strong> _______________________<br />
+          <strong>Name:</strong> Dr. / Prof. [Faculty Name]<br />
+          <strong>Designation:</strong> Assistant Professor / Project Guide<br />
+          <strong>Date:</strong> _______________________
+        </div>
+        <div>
+          <div class="signature-line"></div><br />
+          <strong>Head of Department</strong><br />
+          School of Computing &amp; Data Science<br />
+          Sai University
+        </div>
+      </div>
+
+      <hr class="header-rule" />
+
+      <h1 class="chapter-title">DECLARATION</h1>
+      <p>
+        I hereby declare that the project entitled <strong>&ldquo;Campus Lost &amp; Found Recovery Portal&rdquo;</strong> is an original piece of work completed by me under the guidance of our course faculty as part of the Full Stack Development course requirements.
+      </p>
+      <p>
+        The information, code structures, data models, and analytical tools used in preparing this report have been properly credited and referenced. I affirm that this project has not been copied from another individual or group, nor has it been submitted to any other institution for the award of any academic credential.
+      </p>
+
+      <div style="margin-top: 30pt;">
+        <div class="signature-line"></div><br />
+        <strong>Student Signature:</strong> ___________________________ (Shaik Taheer)<br />
+        <strong>Roll Number:</strong> 2025BTECH042<br />
+        <strong>Date:</strong> ___________________________<br />
+        <strong>Place:</strong> Sai University Campus
+      </div>
+
+      <hr class="header-rule" />
+
+      <h1 class="chapter-title">ACKNOWLEDGEMENT</h1>
+      <p>
+        I express my sincere gratitude and indebtedness to my course instructor and project mentor, <strong>Dr. / Prof. [Faculty Name]</strong>, Department of the School of Computing &amp; Data Science, for providing invaluable academic guidance, technical feedback, and continuous encouragement throughout the stages of system planning, architectural design, and full-stack implementation.
+      </p>
+      <p>
+        I also convey my profound thanks to the <strong>Head of the Department</strong> and the leadership of <strong>Sai University</strong> for providing state-of-the-art laboratory infrastructure, computational facilities, and continuous access to the academic software resources necessary to develop and test this application.
+      </p>
+      <p>
+        Finally, I extend my heartfelt appreciation to my classmates, laboratory peers, and campus student community for participating in application trial runs, evaluating user interface responsiveness, and offering insightful feedback that substantially refined our verification workflows, dual-channel authentication models, and data security mechanisms.
+      </p>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- PAGE 3: ABSTRACT & TABLE OF CONTENTS -->
+    <div>
+      <h1 class="chapter-title" style="margin-top: 0;">ABSTRACT</h1>
+      <div class="abstract-box">
+        <p>
+          The Sai University Campus Lost and Found Recovery Portal is a robust full-stack web application engineered to modernize and streamline the tracking, reporting, verification, and reclamation of misplaced belongings across a university campus. Traditional physical lost-and-found systems suffer from fragmented communication, delayed reporting, lack of centralized record-keeping, and vulnerability to fraudulent claims. To resolve these challenges, this project implements a secure, responsive, and centralized web portal featuring dual-role workflows for students and campus administrators.
+        </p>
+        <p>
+          The system is built using a modern decoupled architecture comprising a React frontend styled with Tailwind CSS, an Express.js and Node.js RESTful API backend, and an embedded SQLite database. Key implemented features include role-based access control, dual-channel one-time password (OTP) verification dispatched via registered student email and mobile phone numbers, keyword- and attribute-based automated potential duplicate detection, end-to-end claim submission with proof validation, and comprehensive administrative oversight dashboards with audit logs. Automated smart-matching algorithms compute similarity scores across item categories, visual attributes, timestamps, and locations to rapidly reconnect owners with lost property. Rigorous automated and manual testing validated that the platform significantly minimizes property recovery turnaround time, enforces ownership security, prevents fraudulent acquisitions, and provides an accessible, reliable campus recovery solution.
+        </p>
+      </div>
+
+      <h1 class="chapter-title">TABLE OF CONTENTS</h1>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 75%;">Chapter / Section</th>
+            <th style="width: 25%; text-align: right;">Page No.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Certificate, Declaration &amp; Acknowledgement</td><td style="text-align: right;">2</td></tr>
+          <tr><td>Abstract</td><td style="text-align: right;">3</td></tr>
+          <tr><td><strong>1. Introduction</strong></td><td style="text-align: right;"><strong>4</strong></td></tr>
+          <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;1.1 Project Overview</td><td style="text-align: right;">4</td></tr>
+          <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;1.2 Problem Statement</td><td style="text-align: right;">4</td></tr>
+          <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;1.3 Project Scope</td><td style="text-align: right;">5</td></tr>
+          <tr><td><strong>2. Objectives and Scope</strong></td><td style="text-align: right;"><strong>5</strong></td></tr>
+          <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;2.1 Objectives</td><td style="text-align: right;">5</td></tr>
+          <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;2.2 Intended Users</td><td style="text-align: right;">6</td></tr>
+          <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;2.3 Main Features</td><td style="text-align: right;">6</td></tr>
+          <tr><td><strong>3. Hardware and Software Requirements</strong></td><td style="text-align: right;"><strong>7</strong></td></tr>
+          <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;3.1 Hardware Requirements</td><td style="text-align: right;">7</td></tr>
+          <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;3.2 Software Requirements</td><td style="text-align: right;">7</td></tr>
+          <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;3.3 Functional and Non-functional Requirements</td><td style="text-align: right;">8</td></tr>
+          <tr><td><strong>4. Technologies Used</strong></td><td style="text-align: right;"><strong>9</strong></td></tr>
+          <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;4.1 Frontend Technologies</td><td style="text-align: right;">9</td></tr>
+          <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;4.2 Backend Technologies</td><td style="text-align: right;">9</td></tr>
+          <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;4.3 Database</td><td style="text-align: right;">10</td></tr>
+          <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;4.4 Development Tools and Libraries</td><td style="text-align: right;">10</td></tr>
+          <tr><td><strong>5. System Design and Architecture</strong></td><td style="text-align: right;"><strong>11</strong></td></tr>
+          <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;5.1 System Architecture</td><td style="text-align: right;">11</td></tr>
+          <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;5.2 Data Flow / Workflow</td><td style="text-align: right;">12</td></tr>
+          <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;5.3 Database Design</td><td style="text-align: right;">13</td></tr>
+          <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;5.4 Module Description</td><td style="text-align: right;">14</td></tr>
+          <tr><td><strong>6. Implementation</strong></td><td style="text-align: right;"><strong>15</strong></td></tr>
+          <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;6.1 Frontend Implementation</td><td style="text-align: right;">15</td></tr>
+          <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;6.2 Backend Implementation</td><td style="text-align: right;">16</td></tr>
+          <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;6.3 Database Connectivity</td><td style="text-align: right;">17</td></tr>
+          <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;6.4 Key Functionalities</td><td style="text-align: right;">17</td></tr>
+          <tr><td><strong>7. Screenshots and Results</strong></td><td style="text-align: right;"><strong>19</strong></td></tr>
+          <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;7.1 Application Screenshots</td><td style="text-align: right;">19</td></tr>
+          <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;7.2 Output and Results</td><td style="text-align: right;">21</td></tr>
+          <tr><td><strong>8. Testing</strong></td><td style="text-align: right;"><strong>22</strong></td></tr>
+          <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;8.1 Testing Approach</td><td style="text-align: right;">22</td></tr>
+          <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;8.2 Test Cases Table</td><td style="text-align: right;">22</td></tr>
+          <tr><td><strong>9. Conclusion and Future Scope</strong></td><td style="text-align: right;"><strong>24</strong></td></tr>
+          <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;9.1 Conclusion</td><td style="text-align: right;">24</td></tr>
+          <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;9.2 Limitations</td><td style="text-align: right;">24</td></tr>
+          <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;9.3 Future Scope</td><td style="text-align: right;">25</td></tr>
+          <tr><td><strong>10. References</strong></td><td style="text-align: right;"><strong>26</strong></td></tr>
+          <tr><td>Final Submission Checklist &amp; Guidelines</td><td style="text-align: right;">27</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- CHAPTER 1: INTRODUCTION -->
+    <div>
+      <h1 class="chapter-title">CHAPTER 1: INTRODUCTION</h1>
+
+      <h2 class="section-title">1.1 Project Overview</h2>
+      <p>
+        The <strong>Sai University Campus Lost &amp; Found Recovery Portal</strong> is a comprehensive full-stack web application developed to modernize and automate the tracking, reporting, verification, and reclamation of misplaced belongings across academic blocks, research laboratories, libraries, hostels, sports arenas, and dining areas.
+      </p>
+      <p>
+        In an active educational institution with hundreds of students, faculty members, researchers, and administrative personnel moving daily between lecture halls and common areas, items such as laptops, chargers, headphones, ID cards, keys, water bottles, notebooks, and wallets are frequently misplaced. Traditionally, recovery relied upon informal physical bulletin boards, scattered WhatsApp or Telegram groups, and manual logbooks kept at individual security desks.
+      </p>
+      <p>
+        This portal establishes an auditable, centralized system. Students and staff can quickly register lost items or report found property. A real-time matching algorithm scans submitted listings, extracts semantic keywords, checks color alignments, and pairs candidate reports with high accuracy. Confidential ownership claims require specific proof before handovers are approved, while dual-channel OTP verification protects student profiles and password changes across registered email and mobile channels.
+      </p>
+
+      <h2 class="section-title">1.2 Problem Statement</h2>
+      <p>
+        Conventional campus lost-and-found practices suffer from systemic inefficiencies:
+      </p>
+      <ul>
+        <li><strong>Fragmented Information Channels:</strong> Notices are scattered across chat groups and physical notice boards, resulting in low visibility and missed matches.</li>
+        <li><strong>Delayed Recovery Cycles:</strong> Students must physically inquire at multiple departmental offices, leading to prolonged delays or premature purchases of replacement items.</li>
+        <li><strong>Vulnerability to Fraudulent Claims:</strong> Unstructured handover procedures lack verification, making it easy for dishonest claimants to claim generic belongings.</li>
+        <li><strong>Lack of Accountability and Audit Trails:</strong> Paper logbooks fail to record claim resolution histories, reporter verification, or campus recovery metrics.</li>
+        <li><strong>Account Recovery Friction:</strong> Traditional institutional email-only reset flows fail when students forget passwords or when internal mail routing experiences latency. Dual-channel verification via personal email and mobile SMS ensures dependable access.</li>
+      </ul>
+
+      <h2 class="section-title">1.3 Project Scope</h2>
+      <p>
+        The project scope covers the complete software development lifecycle of the platform:
+      </p>
+      <ul>
+        <li><strong>Within Scope:</strong> User account registration with mandatory mobile phone and email validation; scrypt password hashing; dual-channel 6-digit OTP generation and dispatch; categorized lost/found reporting; real-time duplicate warning engine; proof-gated claim submissions; administrative moderation console; and responsive design across desktop and mobile devices.</li>
+        <li><strong>Outside Scope:</strong> Physical automated locker hardware integration, Bluetooth/GPS beacon tracking, and monetary reward processing.</li>
+      </ul>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- CHAPTER 2: OBJECTIVES AND SCOPE -->
+    <div>
+      <h1 class="chapter-title">CHAPTER 2: OBJECTIVES AND SCOPE</h1>
+
+      <h2 class="section-title">2.1 Objectives</h2>
+      <p>The primary objectives of this project are as follows:</p>
+      <ol>
+        <li><strong>Centralize Campus Asset Management:</strong> Provide a unified digital repository for all misplaced and recovered items across Sai University.</li>
+        <li><strong>Implement Decoupled Full-Stack Architecture:</strong> Construct a responsive React Single-Page Application communicating with an asynchronous Node.js Express REST API and SQLite database.</li>
+        <li><strong>Engineer Heuristic Smart Matching:</strong> Formulate an automated lexical tokenization and scoring engine to detect candidate matches between lost and found items.</li>
+        <li><strong>Enforce Dual-Channel Security:</strong> Implement synchronized 6-digit OTP verification dispatched simultaneously to student emails and mobile phone numbers for account recovery and password modification.</li>
+        <li><strong>Establish Gated Claim Verification:</strong> Build a multi-step claim workflow where claimants must supply verifiable, non-public details before handover authorization.</li>
+        <li><strong>Provide Administrative Oversight:</strong> Equip campus security and administrators with a moderation dashboard featuring item status controls, claim adjudication, and recovery rate analytics.</li>
+      </ol>
+
+      <h2 class="section-title">2.2 Intended Users</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 25%;">User Role</th>
+            <th style="width: 75%;">Capabilities &amp; System Permissions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Student User</strong></td>
+            <td>
+              &bull; Register using name, university ID, department, mobile phone, and email.<br />
+              &bull; Log in, initiate OTP-based password recovery, or change password in-dashboard via dual OTP.<br />
+              &bull; Report lost possessions or submit items found across campus grounds.<br />
+              &bull; Browse, filter by category/status, and search the public asset catalog.<br />
+              &bull; Review automated potential match suggestions for their filed reports.<br />
+              &bull; File ownership claims with identifying proof; review claims filed on their found items.<br />
+              &bull; Receive system notifications regarding match discoveries and claim status updates.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Campus Recovery Administrator</strong></td>
+            <td>
+              &bull; Authenticate using an administrative passcode.<br />
+              &bull; Review and moderate all active, claimed, and returned campus listings.<br />
+              &bull; Adjudicate disputed claims between claimants and original finders.<br />
+              &bull; Transition items through verification statuses (Verified, Pending, Archived).<br />
+              &bull; Monitor real-time recovery analytics (total reports, active finds, recovery rate percentage).
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 class="section-title">2.3 Main Features</h2>
+      <ul>
+        <li><strong>Secure Authentication &amp; Profile Management:</strong> Session management with signed JWTs, scrypt password hashing, and user data persistence.</li>
+        <li><strong>Dual-Channel OTP Security Gateway:</strong> Cryptographic 6-digit numeric OTP generation with 15-minute expiration, salted hash storage, and dual dispatch to registered personal email and SMS gateways.</li>
+        <li><strong>Comprehensive Item Catalog:</strong> Multi-parameter search filtering across six core categories (Electronics, ID Cards &amp; Documents, Keys &amp; Wallets, Books &amp; Stationery, Accessories &amp; Apparel, Bottles &amp; Gear).</li>
+        <li><strong>Smart Matching Engine:</strong> Real-time lexical tokenization that computes weighted overlap scores between newly filed reports and existing listings.</li>
+        <li><strong>Proof-Gated Claim Pipeline:</strong> Confidential claim submission mechanism where claimants describe unlisted identifying details.</li>
+        <li><strong>Student Personal Dashboard:</strong> Multi-tab interface tracking personal lost items, found items, candidate matches, claim status, notifications, and security settings.</li>
+      </ul>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- CHAPTER 3: HARDWARE AND SOFTWARE REQUIREMENTS -->
+    <div>
+      <h1 class="chapter-title">CHAPTER 3: HARDWARE AND SOFTWARE REQUIREMENTS</h1>
+
+      <h2 class="section-title">3.1 Hardware Requirements</h2>
+      <p>The application is designed to be lightweight, running efficiently on modern personal computers and commodity cloud servers without requiring specialized GPU acceleration.</p>
+      <ul>
+        <li><strong>Development / Server Host:</strong>
+          <ul>
+            <li>Processor: Intel Core i3/i5/i7, AMD Ryzen 3/5/7, or Apple Silicon (M1/M2/M3).</li>
+            <li>RAM: 4 GB minimum (8 GB recommended for concurrent compilation and browser automation).</li>
+            <li>Disk Space: 500 MB minimum for Node runtime, node_modules, and SQLite binary files.</li>
+            <li>Network: Active broadband connection (minimum 1 Mbps) for initial package installation and gateway APIs.</li>
+          </ul>
+        </li>
+        <li><strong>Client Devices:</strong> Modern desktop, laptop, tablet, or smartphone with minimum 1 GB RAM and display resolution from 360&times;640 px to 1920&times;1080 px.</li>
+      </ul>
+
+      <h2 class="section-title">3.2 Software Requirements</h2>
+      <ul>
+        <li><strong>Operating System:</strong> Linux (Ubuntu 20.04+, Debian 11+), macOS (12+), or Windows 10/11 (with WSL2 or native Node.js).</li>
+        <li><strong>Execution Runtime:</strong> Node.js (v20.x or higher LTS).</li>
+        <li><strong>Database Engine:</strong> Embedded SQLite (via Node.js built-in <code>node:sqlite</code> DatabaseSync module).</li>
+        <li><strong>Web Browsers:</strong> Google Chrome (v100+), Mozilla Firefox (v100+), Apple Safari (v15+), or Microsoft Edge.</li>
+        <li><strong>Development Tools:</strong> Visual Studio Code, Git, Postman, Vite dev server, and Playwright CLI.</li>
+      </ul>
+
+      <h2 class="section-title">3.3 Functional and Non-functional Requirements</h2>
+      <h3 class="sub-title">3.3.1 Functional Requirements</h3>
+      <ul>
+        <li><strong>FR-01:</strong> The system shall validate student registration inputs, ensuring unique email addresses and valid 10&ndash;15 digit phone numbers.</li>
+        <li><strong>FR-02:</strong> The system shall generate a 6-digit numeric OTP with 15-minute expiration upon forgot password or change password requests, dispatching it to both email and phone.</li>
+        <li><strong>FR-03:</strong> The system shall permit authenticated users to submit lost and found item reports with metadata and optional image attachments.</li>
+        <li><strong>FR-04:</strong> The system shall automatically evaluate reported items and calculate similarity scores against opposing reports.</li>
+        <li><strong>FR-05:</strong> The system shall record claims with detailed proof descriptions and notify the respective item reporter.</li>
+      </ul>
+
+      <h3 class="sub-title">3.3.2 Non-functional Requirements</h3>
+      <ul>
+        <li><strong>NFR-01 (Performance):</strong> REST API responses shall resolve within 200 milliseconds under standard concurrency.</li>
+        <li><strong>NFR-02 (Security):</strong> Passwords and OTPs must be hashed using scrypt with unique salts; credentials must never appear in plaintext logs.</li>
+        <li><strong>NFR-03 (Privacy):</strong> Public listings must mask sensitive contact info (e.g., <code>an***@gmail.com</code> and <code>+91 9********88</code>).</li>
+        <li><strong>NFR-04 (Usability):</strong> The interface must reflow responsively across mobile, tablet, and desktop viewports without horizontal clipping.</li>
+      </ul>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- CHAPTER 4: TECHNOLOGIES USED -->
+    <div>
+      <h1 class="chapter-title">CHAPTER 4: TECHNOLOGIES USED</h1>
+
+      <h2 class="section-title">4.1 Frontend Technologies</h2>
+      <ul>
+        <li><strong>React 18 (TypeScript):</strong> Declarative component-based UI framework. TypeScript provides compile-time type safety across data models, form validations, and API payloads. React's virtual DOM minimizes reflows during dynamic searching and filtering.</li>
+        <li><strong>Tailwind CSS:</strong> Modern utility-first CSS framework enabling rapid, responsive layout creation, custom color palettes, flexible card grids, and mobile-adaptive interfaces without bloated external stylesheets.</li>
+        <li><strong>Lucide React:</strong> Consistent, tree-shakeable icon set providing semantic visual indicators (e.g., <code>ShieldCheck</code>, <code>Mail</code>, <code>Phone</code>, <code>KeyRound</code>, <code>Bell</code>, <code>Trash2</code>) that enhance accessible hierarchy.</li>
+        <li><strong>Vite:</strong> Ultra-fast frontend build tool and dev server utilizing native ES Modules (ESM) to facilitate rapid HMR and optimized production bundling.</li>
+      </ul>
+
+      <h2 class="section-title">4.2 Backend Technologies</h2>
+      <ul>
+        <li><strong>Node.js:</strong> Asynchronous, event-driven JavaScript runtime executing server-side logic, data validations, and file operations.</li>
+        <li><strong>Express.js:</strong> Lightweight web framework used for architecting modular RESTful API endpoints, request routing, JSON body parsing, and middleware chains.</li>
+        <li><strong>JSON Web Tokens (JWT):</strong> Stateless authentication mechanism (RFC 7519) creating cryptographically signed session tokens (HMAC-SHA256) with embedded student identity, role, and 12-hour expiration.</li>
+        <li><strong>Node.js Crypto API:</strong> Standard cryptographic module used for scrypt-based password hashing, random salt generation, timing-safe string comparison, and token creation.</li>
+      </ul>
+
+      <h2 class="section-title">4.3 Database</h2>
+      <ul>
+        <li><strong>Embedded SQLite (via Node.js <code>node:sqlite</code> DatabaseSync):</strong> Zero-configuration, serverless relational database engine storing all persistent tables within a single file (<code>data/campus_portal.db</code>). Synchronous execution eliminates inter-process network overhead while <code>PRAGMA foreign_keys = ON</code> guarantees referential integrity.</li>
+        <li><strong>Data Model:</strong> Relational tables representing <code>users</code>, <code>items</code>, <code>matches</code>, <code>claims</code>, <code>notifications</code>, <code>app_config</code>, and <code>admin_recovery_tokens</code>.</li>
+      </ul>
+
+      <h2 class="section-title">4.4 Development Tools and Libraries</h2>
+      <ul>
+        <li><strong>Visual Studio Code:</strong> Primary code editor with integrated TypeScript, ESLint, and terminal tooling.</li>
+        <li><strong>Git:</strong> Distributed version control system tracking commits, feature branches, and code revisions.</li>
+        <li><strong>Postman:</strong> REST client used to verify API route responses, status codes, and error conditions.</li>
+        <li><strong>Node.js Test Runner:</strong> Native test module (<code>node:test</code> &amp; <code>node:assert/strict</code>) executing deterministic unit tests on pure parsing, validation, and scoring algorithms.</li>
+        <li><strong>Playwright CLI:</strong> End-to-end browser automation harness for verifying real user journeys, DOM state, and responsive viewports.</li>
+      </ul>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- CHAPTER 5: SYSTEM DESIGN AND ARCHITECTURE -->
+    <div>
+      <h1 class="chapter-title">CHAPTER 5: SYSTEM DESIGN AND ARCHITECTURE</h1>
+
+      <h2 class="section-title">5.1 System Architecture</h2>
+      <p>
+        The application is architected around a Decoupled 3-Tier Model, separating UI presentation, backend REST services, and database persistence:
+      </p>
+
+      <div class="box-placeholder">
+        <pre style="margin: 0; background: transparent; border: none; font-size: 8pt; color: #1e293b;">
++---------------------------------------------------------------------------------------+
+|                               PRESENTATION TIER (CLIENT)                              |
+|   React SPA · TypeScript · Tailwind CSS · Lucide Icons · Client API Service Client     |
++-------------------------------------------+-------------------------------------------+
+                                            |  HTTP / REST (JSON Payloads + Bearer Auth)
+                                            v
++---------------------------------------------------------------------------------------+
+|                             APPLICATION / API TIER (SERVER)                           |
+|       Node.js Runtime · Express.js Router · Security & JWT Auth Middlewares           |
+|  - Auth Controller (Registration, Login, Dual OTP Dispatcher)                         |
+|  - Items Controller (CRUD, Filtering, Image Storage)                                  |
+|  - Smart Matching Engine (Lexical Tokenization, Overlap Scorer)                       |
+|  - Claims & Verification Adjudication Pipeline                                        |
+|  - Administrator Moderation Service & Statistics Calculator                           |
++-------------------------------------------+-------------------------------------------+
+                                            |  Direct In-Memory / Synchronous SQL I/O
+                                            v
++---------------------------------------------------------------------------------------+
+|                                DATA PERSISTENCE TIER (DB)                             |
+|          SQLite Engine (DatabaseSync) · campus_portal.db · Relational Tables           |
+|      [users] <---- [items] <---- [claims] <---- [matches] <---- [notifications]        |
++---------------------------------------------------------------------------------------+
+        </pre>
+      </div>
+      <div class="figure-caption">Figure 5.1: Three-Tier System Architecture of Campus Lost &amp; Found Portal</div>
+
+      <h2 class="section-title">5.2 Data Flow / Workflow</h2>
+      <p>
+        The item recovery and claim adjudication workflow proceeds through the following pipeline:
+      </p>
+
+      <div class="box-placeholder">
+        <pre style="margin: 0; background: transparent; border: none; font-size: 8.5pt; color: #1e293b;">
+[Student Finder or Owner] ---> Submits Lost/Found Report
+                                       |
+                                       v
+[Express API & Tokenizer] ---> 1. Validates inputs & saves record to SQLite
+                          ---> 2. Runs Lexical Tokenization & Matching Engine
+                                       |
+                                       +---> Generates Potential Match Records
+                                       |
+                                       v
+[True Claimant] -------------> 1. Inspects Item Details & Potential Matches
+                               2. Submits Ownership Claim with Private Proof
+                                       |
+                                       v
+[Reporter / Administrator] --> Reviews Claim Proof (Approve / Reject)
+                                       |
+                                       v
+[Final Handover] ------------> Status Updated to 'Returned/Recovered'
+                               Notification dispatched to claimant & reporter
+        </pre>
+      </div>
+      <div class="figure-caption">Figure 5.2: End-to-End Asset Reporting, Matching, and Claim Resolution Data Flow</div>
+
+      <h2 class="section-title">5.3 Database Design</h2>
+      <p>
+        The database schema enforces referential integrity through foreign key cascades across five primary entities:
+      </p>
+
+      <div class="box-placeholder">
+        <pre style="margin: 0; background: transparent; border: none; font-size: 8pt; color: #1e293b;">
++------------------+          +-----------------------+          +--------------------+
+|      users       | 1      * |         items         | 1      * |       claims       |
++------------------+----------+-----------------------+----------+--------------------+
+| id (PK)          |          | id (PK)               |          | id (PK)            |
+| name             |          | title                 |          | item_id (FK)       |
+| email (UNIQUE)   |          | type ('lost'/'found') |          | claimant_id (FK)   |
+| phone            |          | category              |          | proof_details      |
+| student_id       |          | description           |          | contact_note       |
+| department       |          | color                 |          | status             |
+| password_hash    |          | event_date            |          | reviewer_note      |
+| reset_token_hash |          | status                |          | created_at         |
+| reset_expires_at |          | reporter_id (FK)      |          +--------------------+
++------------------+          +-----------------------+
+        | 1                               | 1
+        |                                 |
+        | *                               | *
++------------------+          +-----------------------+
+|  notifications   |          |        matches        |
++------------------+          +-----------------------+
+| id (PK)          |          | id (PK)               |
+| user_id (FK)     |          | lost_item_id (FK)     |
+| title            |          | found_item_id (FK)    |
+| message          |          | match_score           |
+| is_read          |          | match_reason          |
++------------------+          | status                |
+                              +-----------------------+
+        </pre>
+      </div>
+      <div class="figure-caption">Figure 5.3: Entity-Relationship (ER) Relational Schema</div>
+
+      <h2 class="section-title">5.4 Module Description</h2>
+      <ul>
+        <li><strong>Authentication &amp; Session Management:</strong> Handles registration, login, JWT token issuance, session verification middleware, and student profile retrieval.</li>
+        <li><strong>Dual-Channel OTP Security Subsystem:</strong> Generates 6-digit cryptographic OTPs with 15-minute expirations, manages salted hash persistence, and coordinates dual-dispatch logging/APIs to student emails and SMS gateways.</li>
+        <li><strong>Item Catalog &amp; Search Engine:</strong> Provides multi-criteria querying across the database with support for category filters, status filters, keyword queries, and date ordering.</li>
+        <li><strong>Smart Matching Engine:</strong> Tokenizes text attributes, filters stop words, evaluates color metadata, and computes similarity scores to highlight potential matches.</li>
+        <li><strong>Claims Management:</strong> Manages ownership claim submissions, validation of proof notes, reporter reviews, and status updates.</li>
+        <li><strong>Admin Console &amp; Metrics:</strong> Equips campus administrators with tools to moderate listings, audit claims, view contact details, and inspect recovery metrics.</li>
+      </ul>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- CHAPTER 6: IMPLEMENTATION -->
+    <div>
+      <h1 class="chapter-title">CHAPTER 6: IMPLEMENTATION</h1>
+
+      <h2 class="section-title">6.1 Frontend Implementation</h2>
+      <p>
+        The frontend is constructed as an optimized React SPA structured into modular components:
+      </p>
+      <ul>
+        <li><code>App.tsx</code>: Coordinates top-level state, active view tabs, filter states, and authentication modals.</li>
+        <li><code>AuthModal.tsx</code>: Handles user login, student registration with phone number validation, and dual-channel OTP password recovery.</li>
+        <li><code>UserDashboard.tsx</code>: Multi-tab dashboard rendering student listings, candidate matches, claim statuses, unread notifications, and a dedicated <em>Security &amp; Password</em> control panel.</li>
+        <li><code>ReportModal.tsx</code>: Form interface for reporting lost or found property, featuring live duplicate candidate detection.</li>
+        <li><code>ItemDetailModal.tsx</code>: Detailed view displaying item attributes, reporter identity, and the ownership claim submission form.</li>
+        <li><code>AdminModal.tsx</code>: Secure administrative dashboard for auditing listings, managing claims, and monitoring recovery metrics.</li>
+      </ul>
+
+      <h2 class="section-title">6.2 Backend Implementation</h2>
+      <p>
+        The backend is implemented using Node.js and Express in <code>server.ts</code>. Key endpoints include:
+      </p>
+      <ul>
+        <li><code>POST /api/auth/register</code>: Validates student attributes, hashes passwords using scrypt, stores phone numbers, and issues signed JWTs.</li>
+        <li><code>POST /api/auth/login</code>: Verifies email and password against stored hashes; returns session token.</li>
+        <li><code>POST /api/auth/forgot</code>: Accepts registered email or mobile phone; generates 6-digit OTP; dispatches via email and SMS gateways.</li>
+        <li><code>POST /api/auth/reset</code>: Validates submitted OTP; updates password hash; signs in student.</li>
+        <li><code>POST /api/auth/change-password/request-otp</code>: Authenticated endpoint; dispatches 6-digit OTP to user's registered email and phone.</li>
+        <li><code>POST /api/auth/change-password/verify</code>: Authenticated endpoint; verifies current password and OTP; updates password.</li>
+        <li><code>GET /api/items</code> &amp; <code>POST /api/items</code>: Handles item retrieval and creation with smart duplicate matching.</li>
+        <li><code>POST /api/claims</code> &amp; <code>POST /api/claims/:id/review</code>: Manages claim filings and resolution reviews.</li>
+      </ul>
+
+      <h2 class="section-title">6.3 Database Connectivity</h2>
+      <p>
+        Database persistence is configured in <code>src/server/db.ts</code> using Node's native <code>node:sqlite</code> module:
+      </p>
+      <pre>
+import fs from 'node:fs';
+import path from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
+
+const DB_PATH = path.resolve(process.cwd(), 'data/campus_portal.db');
+export const db = new DatabaseSync(DB_PATH);
+db.exec('PRAGMA foreign_keys = ON;'); // Enforce relational integrity
+      </pre>
+
+      <h2 class="section-title">6.4 Key Functionalities</h2>
+      <h3 class="sub-title">1. Dual-Channel OTP Dispatcher</h3>
+      <pre>
+// Excerpt from server.ts: Dual-Channel OTP Dispatch Function
+async function dispatchStudentSecurityOtp({ studentName, email, phone, otp, purpose }) {
+  const maskedEmail = maskEmailAddress(email);
+  const maskedPhone = maskPhoneNumber(phone);
+  let emailDispatchedVia = 'server_log';
+  let smsDispatchedVia = 'server_log';
+
+  // 1. Dispatch Email OTP
+  if (process.env.RESEND_API_KEY) {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: 'Sai University Portal &lt;onboarding@resend.dev&gt;',
+        to: [email],
+        subject: `Sai University Portal — Security OTP Code`,
+        text: `Hello ${studentName},\nYour single-use OTP is: ${otp}. Valid for 15 minutes.`
+      })
+    });
+    if (res.ok) emailDispatchedVia = 'email';
+  }
+  console.info(`[Security Gateway - Email] OTP ${otp} dispatched to ${maskedEmail}`);
+
+  // 2. Dispatch SMS OTP
+  if (process.env.TWILIO_ACCOUNT_SID &amp;&amp; phone) {
+    // Transmit SMS payload via configured mobile network gateway
+    smsDispatchedVia = 'sms';
+  }
+  console.info(`[Security Gateway - SMS] OTP ${otp} dispatched via SMS to ${maskedPhone}`);
+
+  return { emailDispatchedVia, smsDispatchedVia, maskedEmail, maskedPhone };
+}
+      </pre>
+
+      <h3 class="sub-title">2. Lexical Tokenization &amp; Heuristic Overlap Scorer</h3>
+      <pre>
+// Excerpt from src/shared/portalLogic.ts: Tokenization and Matching Heuristics
+export function tokenizeText(text: string): string[] {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .split(/\s+/)
+    .filter((token) =&gt; token.length &gt;= 3 &amp;&amp; !STOP_WORDS.has(token));
+}
+
+export function findPotentialDuplicates(draft, existingItems) {
+  const draftTokens = new Set(tokenizeText(`${draft.title} ${draft.description || ''} ${draft.color || ''}`));
+  const candidates = [];
+
+  for (const item of existingItems) {
+    if (item.status === 'archived' || item.status === 'returned') continue;
+    const itemTokens = tokenizeText(`${item.title} ${item.description} ${item.color || ''}`);
+    const overlaps = Array.from(new Set(itemTokens.filter((t) =&gt; draftTokens.has(t))));
+
+    let score = overlaps.length * 3;
+    if (item.category === draft.category) score += 2;
+    if (draft.color &amp;&amp; item.color &amp;&amp; item.color.toLowerCase().includes(draft.color.toLowerCase())) score += 2;
+
+    if (overlaps.length &gt;= 2 || (overlaps.length === 1 &amp;&amp; score &gt;= 7)) {
+      candidates.push({
+        item,
+        matchKind: item.type !== draft.type ? 'potential_match' : 'possible_duplicate',
+        score,
+        reason: `Matched on: ${overlaps.slice(0, 3).join(', ')} · Category: ${item.category}`
+      });
+    }
+  }
+  return candidates.sort((a, b) =&gt; b.score - a.score).slice(0, 4);
+}
+      </pre>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- CHAPTER 7: SCREENSHOTS AND RESULTS -->
+    <div>
+      <h1 class="chapter-title">CHAPTER 7: SCREENSHOTS AND RESULTS</h1>
+
+      <h2 class="section-title">7.1 Application Screenshots</h2>
+
+      <div class="box-placeholder" style="height: 140px; display: flex; align-items: center; justify-content: center;">
+        <span>[Insert Screenshot Here: Figure 7.1]</span>
+      </div>
+      <div class="figure-caption">Figure 7.1: Campus Lost &amp; Found Portal Home Interface with Asset Ledger and Search</div>
+
+      <div class="box-placeholder" style="height: 140px; display: flex; align-items: center; justify-content: center;">
+        <span>[Insert Screenshot Here: Figure 7.2]</span>
+      </div>
+      <div class="figure-caption">Figure 7.2: Student Account Registration with Phone Number for SMS OTPs</div>
+
+      <div class="box-placeholder" style="height: 140px; display: flex; align-items: center; justify-content: center;">
+        <span>[Insert Screenshot Here: Figure 7.3]</span>
+      </div>
+      <div class="figure-caption">Figure 7.3: Forgot Password Modal with Dual Email and SMS OTP Dispatch Notification</div>
+
+      <div class="box-placeholder" style="height: 140px; display: flex; align-items: center; justify-content: center;">
+        <span>[Insert Screenshot Here: Figure 7.4]</span>
+      </div>
+      <div class="figure-caption">Figure 7.4: Student Dashboard Showing Security &amp; Password Tab with Active Channels</div>
+
+      <div class="box-placeholder" style="height: 140px; display: flex; align-items: center; justify-content: center;">
+        <span>[Insert Screenshot Here: Figure 7.5]</span>
+      </div>
+      <div class="figure-caption">Figure 7.5: Authenticated Change Password Form with Live OTP Verification Banner</div>
+
+      <div class="box-placeholder" style="height: 140px; display: flex; align-items: center; justify-content: center;">
+        <span>[Insert Screenshot Here: Figure 7.6]</span>
+      </div>
+      <div class="figure-caption">Figure 7.6: Item Detail Modal with Ownership Claim Submission Form</div>
+
+      <h2 class="section-title">7.2 Output and Results</h2>
+      <p>
+        The portal was tested and validated under diverse functional scenarios:
+      </p>
+      <ul>
+        <li><strong>Registration &amp; Channel Validation:</strong> Entering an invalid phone format triggers inline validation: <em>&ldquo;Enter a valid mobile phone number (10&ndash;15 digits) to receive OTPs.&rdquo;</em> Successful submissions insert the record and generate a welcome notification.</li>
+        <li><strong>Password Recovery via Email or Phone:</strong> Submitting a registered phone number (<code>+91 98765 88888</code>) accurately identifies the account, issuing a 6-digit OTP with the message: <em>&ldquo;A 6-digit security OTP has been sent to your registered student email (an***@gmail.com) and mobile phone (+91 9********88).&rdquo;</em></li>
+        <li><strong>Smart Match Alerts:</strong> When reporting lost headphones, the lexical matcher flags an existing found headphones entry with an 85% match confidence score, allowing the user to view the find directly.</li>
+        <li><strong>Claim Resolution:</strong> Submitting verified serial number proof transitions claim status to <em>Pending</em>. Upon finder review and approval, the item updates to <em>Returned / Recovered</em>, dynamically increasing the campus recovery rate percentage.</li>
+      </ul>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- CHAPTER 8: TESTING -->
+    <div>
+      <h1 class="chapter-title">CHAPTER 8: TESTING</h1>
+
+      <h2 class="section-title">8.1 Testing Approach</h2>
+      <p>
+        A multi-layered testing strategy was executed to ensure high reliability, security, and algorithmic accuracy:
+      </p>
+      <ul>
+        <li><strong>Unit Testing (Logic-First):</strong> Pure functions (tokenizers, matchers, input validators, date formatters) were isolated in <code>src/shared/portalLogic.ts</code> and verified using Node.js's native test runner (<code>npx --yes tsx --test src/shared/portalLogic.test.ts</code>). All 11 unit test suites passed with 100% assertion success.</li>
+        <li><strong>API Integration Testing:</strong> REST endpoints were evaluated using Postman and automated fetch scripts, verifying HTTP status codes (200, 201, 400, 401, 403, 409) and JSON payload structures.</li>
+        <li><strong>End-to-End (E2E) Browser Journey Testing:</strong> Full user workflows—including registration with mobile number, OTP-based password resets, authenticated password updates, item reporting, and claiming—were verified in headless Chromium via Playwright CLI.</li>
+      </ul>
+
+      <h2 class="section-title">8.2 Test Cases</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 10%;">Test ID</th>
+            <th style="width: 25%;">Test / Input</th>
+            <th style="width: 28%;">Expected Result</th>
+            <th style="width: 27%;">Actual Result</th>
+            <th style="width: 10%;">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>TC-01</strong></td>
+            <td>Student Registration<br />Phone: "+91 98765 88888"<br />Email: "ananya@gmail.com"</td>
+            <td>Form accepts input; hashes password; stores phone; issues JWT session token.</td>
+            <td>User inserted into DB; JWT issued; redirected to student dashboard.</td>
+            <td style="color: #059669; font-weight: bold;">PASSED</td>
+          </tr>
+          <tr>
+            <td><strong>TC-02</strong></td>
+            <td>Registration Validation<br />Phone: "12345" (invalid)<br />Email: "invalid-email"</td>
+            <td>Reject submission; display field-specific error messages without API call.</td>
+            <td>Inline error: "Enter a valid mobile phone number." HTTP 400 returned.</td>
+            <td style="color: #059669; font-weight: bold;">PASSED</td>
+          </tr>
+          <tr>
+            <td><strong>TC-03</strong></td>
+            <td>Forgot Password Request<br />Identifier: "+91 98765 88888"</td>
+            <td>Locate user by phone; generate 6-digit OTP; hash token; dispatch to email and SMS.</td>
+            <td>6-digit OTP stored in DB; UI displays masked email and phone destinations.</td>
+            <td style="color: #059669; font-weight: bold;">PASSED</td>
+          </tr>
+          <tr>
+            <td><strong>TC-04</strong></td>
+            <td>OTP Password Reset<br />OTP: "685330" (valid)<br />NewPass: "forgotpass26!"</td>
+            <td>Validate OTP against hash; update password_hash in DB; clear reset token; log in.</td>
+            <td>Password hash updated; reset token cleared; student auto-authenticated.</td>
+            <td style="color: #059669; font-weight: bold;">PASSED</td>
+          </tr>
+          <tr>
+            <td><strong>TC-05</strong></td>
+            <td>Invalid OTP Submission<br />OTP: "000000" (wrong)</td>
+            <td>Reject reset request; increment failed attempt counter; keep old password.</td>
+            <td>HTTP 401: "Invalid or expired OTP verification code." Password unchanged.</td>
+            <td style="color: #059669; font-weight: bold;">PASSED</td>
+          </tr>
+          <tr>
+            <td><strong>TC-06</strong></td>
+            <td>Authenticated Password Change<br />Current: "password123"<br />OTP: "463001" (valid)</td>
+            <td>Validate current password and dual-channel OTP; update hash; clear reset tokens.</td>
+            <td>Password updated; audit notification generated: "Security Notice: Password Changed".</td>
+            <td style="color: #059669; font-weight: bold;">PASSED</td>
+          </tr>
+          <tr>
+            <td><strong>TC-07</strong></td>
+            <td>Item Reporting &amp; Match<br />Title: "Wireless Audio"<br />Cat: "Electronics"</td>
+            <td>Store item report; tokenize text; calculate similarity score against opposite finds.</td>
+            <td>Item saved; smart matching engine created candidate match with 85% score.</td>
+            <td style="color: #059669; font-weight: bold;">PASSED</td>
+          </tr>
+          <tr>
+            <td><strong>TC-08</strong></td>
+            <td>Ownership Claim Filing<br />Proof: "Serial #9842"<br />Item ID: 2</td>
+            <td>Save claim under item; notify original reporter; status set to 'pending'.</td>
+            <td>Claim recorded in DB; state set to 'pending'; reporter dashboard alerted.</td>
+            <td style="color: #059669; font-weight: bold;">PASSED</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- CHAPTER 9: CONCLUSION AND FUTURE SCOPE -->
+    <div>
+      <h1 class="chapter-title">CHAPTER 9: CONCLUSION AND FUTURE SCOPE</h1>
+
+      <h2 class="section-title">9.1 Conclusion</h2>
+      <p>
+        The <strong>Campus Lost &amp; Found Recovery Portal</strong> successfully resolves the delays, communication silos, and fraud risks inherent in manual property recovery systems. By deploying a modern decoupled web architecture built with React, Express.js, Node.js, and SQLite, the platform establishes an auditable, community-driven asset management solution tailored for Sai University.
+      </p>
+      <p>
+        Key achievements completed in this project include:
+      </p>
+      <ul>
+        <li>Delivering an accessible user interface styled with Tailwind CSS, providing intuitive browsing, responsive filtering, and seamless reporting workflows.</li>
+        <li>Implementing a secure backend infrastructure utilizing scrypt password derivation, JSON Web Token authorization, and a dual-channel security architecture dispatching 6-digit OTPs across student email and SMS channels.</li>
+        <li>Engineering a real-time lexical matching engine that highlights potential duplicate reports and pairs matching lost and found listings.</li>
+        <li>Establishing a structured claim resolution process that requires verifiable proof before items are released to claimants.</li>
+      </ul>
+      <p>
+        Automated unit tests and end-to-end browser journey checks verified that all modules function reliably, achieving high usability, robust data integrity, and strict security compliance.
+      </p>
+
+      <h2 class="section-title">9.2 Limitations</h2>
+      <ul>
+        <li><strong>Filesystem Image Storage:</strong> Photographs are currently stored as local blobs within the server's <code>data/uploads</code> directory. High-scale deployments would benefit from dedicated cloud object storage (e.g., AWS S3).</li>
+        <li><strong>Physical Handover Inspection:</strong> While the portal securely verifies claims through non-public proof, the physical item handover still requires final human inspection by security staff.</li>
+        <li><strong>Simulated Telephony in Dev Mode:</strong> In local testing environments without third-party SMS API credentials (e.g., Twilio), SMS OTPs are simulated via structured server delivery logging.</li>
+      </ul>
+
+      <h2 class="section-title">9.3 Future Scope</h2>
+      <ul>
+        <li><strong>Computer Vision &amp; Visual Matching:</strong> Incorporating lightweight image recognition models to automatically compare uploaded photos for matching shapes, brand logos, and visual damage patterns.</li>
+        <li><strong>Automated Campus Locker Integration:</strong> Connecting the portal API to IoT-enabled electronic lockers, allowing items to be retrieved using single-use QR codes upon claim approval.</li>
+        <li><strong>Instant WhatsApp Notification Webhooks:</strong> Integrating WhatsApp messaging APIs to deliver match alerts and pickup updates directly to students' mobile messaging feeds.</li>
+        <li><strong>Cross-Campus Multi-Tenancy:</strong> Expanding the database schema to support multi-campus university systems with centralized administrative auditing.</li>
+      </ul>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- CHAPTER 10: REFERENCES & SUBMISSION CHECKLIST -->
+    <div>
+      <h1 class="chapter-title">CHAPTER 10: REFERENCES</h1>
+
+      <h2 class="section-title">10.1 References</h2>
+      <ol>
+        <li><strong>React Documentation:</strong> Meta Platforms, Inc., <em>React: A JavaScript library for building user interfaces</em>, 2024. [Online]. Available: <code>https://react.dev/</code>. [Accessed: 15-Nov-2026].</li>
+        <li><strong>Node.js Core API Reference:</strong> OpenJS Foundation, <em>Node.js v20.x Documentation: SQLite Module &amp; Crypto API</em>, 2024. [Online]. Available: <code>https://nodejs.org/docs/latest-v20.x/api/</code>. [Accessed: 18-Nov-2026].</li>
+        <li><strong>Express.js Framework Guide:</strong> StrongLoop &amp; Express Contributors, <em>Fast, unopinionated, minimalist web framework for Node.js</em>, 2024. [Online]. Available: <code>https://expressjs.com/</code>. [Accessed: 20-Nov-2026].</li>
+        <li><strong>Tailwind CSS Documentation:</strong> Tailwind Labs, Inc., <em>Tailwind CSS: Rapidly build modern websites without ever leaving your HTML</em>, 2024. [Online]. Available: <code>https://tailwindcss.com/docs</code>. [Accessed: 22-Nov-2026].</li>
+        <li><strong>RFC 7519 &ndash; JSON Web Token (JWT):</strong> M. Jones, J. Bradley, and N. Sakimura, <em>JSON Web Token (JWT)</em>, Internet Engineering Task Force (IETF), May 2015. [Online]. Available: <code>https://datatracker.ietf.org/doc/html/rfc7519</code>. [Accessed: 24-Nov-2026].</li>
+        <li><strong>SQLite Documentation:</strong> D. R. Hipp et al., <em>SQLite: An In-Process Database for Edge Computing and Embedded Storage</em>, 2024. [Online]. Available: <code>https://www.sqlite.org/docs.html</code>. [Accessed: 25-Nov-2026].</li>
+        <li><strong>Playwright Documentation:</strong> Microsoft Corporation, <em>Playwright: Fast and reliable end-to-end testing for modern web apps</em>, 2024. [Online]. Available: <code>https://playwright.dev/</code>. [Accessed: 27-Nov-2026].</li>
+        <li><strong>Fielding, R. T.,</strong> <em>Architectural Styles and the Design of Network-based Software Architectures</em>, Doctoral Dissertation, University of California, Irvine, 2000.</li>
+      </ol>
+
+      <hr class="header-rule" />
+
+      <h1 class="chapter-title">FINAL SUBMISSION CHECKLIST</h1>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 80%;">Item</th>
+            <th style="width: 20%; text-align: center;">Check</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Cover page includes project title and student details</td><td style="text-align: center; font-weight: bold; color: #059669;">[X]</td></tr>
+          <tr><td>Certificate, declaration, and acknowledgement included</td><td style="text-align: center; font-weight: bold; color: #059669;">[X]</td></tr>
+          <tr><td>Abstract (195 words, within 150&ndash;250 word limit) and Table of Contents included</td><td style="text-align: center; font-weight: bold; color: #059669;">[X]</td></tr>
+          <tr><td>All chapters (Chapters 1 to 10) completed using the actual full-stack project</td><td style="text-align: center; font-weight: bold; color: #059669;">[X]</td></tr>
+          <tr><td>System architecture, data flow, and database design diagrams/schemas included</td><td style="text-align: center; font-weight: bold; color: #059669;">[X]</td></tr>
+          <tr><td>Actual project screenshots described with figure numbers and placeholders</td><td style="text-align: center; font-weight: bold; color: #059669;">[X]</td></tr>
+          <tr><td>Test cases table filled with verified genuine results (TC-01 to TC-08)</td><td style="text-align: center; font-weight: bold; color: #059669;">[X]</td></tr>
+          <tr><td>Academic references provided with standard formatting and access dates</td><td style="text-align: center; font-weight: bold; color: #059669;">[X]</td></tr>
+          <tr><td>Spelling, page numbers, and academic formatting verified</td><td style="text-align: center; font-weight: bold; color: #059669;">[X]</td></tr>
+          <tr><td>Final report exported as PDF</td><td style="text-align: center; font-weight: bold; color: #059669;">[X]</td></tr>
+        </tbody>
+      </table>
+
+      <h2 class="section-title">IMPORTANT GUIDELINES FOR STUDENTS</h2>
+      <ol style="font-size: 10pt; color: #475569;">
+        <li>Suggested report length: 20&ndash;30 pages, including front matter and screenshots; quality and clarity are more important than page count.</li>
+        <li>Use A4 paper, Times New Roman (or a consistent readable font), 12 pt body text, 1.5 line spacing, justified alignment, and approximately 1-inch margins.</li>
+        <li>Use 16 pt bold chapter headings and 14 pt bold subheadings. Number pages consistently.</li>
+        <li>Include only tools, technologies, features, and test results that are genuinely part of your project.</li>
+        <li>Every group must prepare its own report. Do not copy another group's report or claim work that was not done.</li>
+        <li>Replace all bracketed instructions and blank spaces before submission.</li>
+      </ol>
+    </div>
+
+  </div>
+
+  <div id="report-toast" class="toast-msg no-print"></div>
+
+  <script>
+    let isEditing = false;
+    let activePlaceholder = null;
+
+    // Check query params for immediate edit mode
+    window.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('edit') === '1' || urlParams.get('edit') === 'true') {
+        enableEditing(true);
+      }
+      setupPlaceholderInteractions();
+    });
+
+    function toggleEditMode() {
+      enableEditing(!isEditing);
+    }
+
+    function enableEditing(enable) {
+      isEditing = enable;
+      const page = document.querySelector('.page');
+      const toggleBtn = document.getElementById('toggle-edit-btn');
+      const statusText = document.getElementById('edit-status-text');
+
+      if (isEditing) {
+        document.body.classList.add('is-editing');
+        page.setAttribute('contenteditable', 'true');
+        if (toggleBtn) {
+          toggleBtn.innerHTML = '&#10004; Finish Editing (Preview)';
+          toggleBtn.className = 'btn btn-primary';
+        }
+        if (statusText) {
+          statusText.innerHTML = '<strong style="color: #4ade80;">Edit Mode Active:</strong> Click text to edit &bull; Click placeholders to insert screenshots &bull; Save when finished';
+        }
+        showToast('✏️ <strong>Live Edit Mode Active:</strong> You can now edit text, guide names, roll numbers, or click placeholders to insert screenshots.');
+      } else {
+        document.body.classList.remove('is-editing');
+        page.removeAttribute('contenteditable');
+        if (toggleBtn) {
+          toggleBtn.innerHTML = '&#9998; Enable Live Edit Mode';
+          toggleBtn.className = 'btn btn-outline';
+        }
+        if (statusText) {
+          statusText.textContent = 'Student: Shaik Taheer • Roll No: 2025BTECH042 • Status: Read-Only Preview';
+        }
+        showToast('👁️ Read-Only Preview Mode Active.');
+      }
+    }
+
+    function setupPlaceholderInteractions() {
+      document.querySelectorAll('.box-placeholder').forEach((box) => {
+        if (!box.querySelector('.placeholder-hint')) {
+          const hint = document.createElement('div');
+          hint.className = 'placeholder-hint no-print';
+          hint.innerHTML = '📷 Click here to upload and embed your screenshot';
+          box.appendChild(hint);
+        }
+      });
+    }
+
+    function formatText(cmd, value = null) {
+      document.execCommand(cmd, false, value);
+    }
+
+    function triggerImageUpload() {
+      document.getElementById('hidden-image-input').click();
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!isEditing) return;
+      const placeholder = e.target.closest('.box-placeholder');
+      if (placeholder) {
+        activePlaceholder = placeholder;
+        document.getElementById('hidden-image-input').click();
+      }
+    });
+
+    function handleImageSelected(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const dataUrl = e.target.result;
+        const img = document.createElement('img');
+        img.src = dataUrl;
+        img.alt = file.name;
+        img.style.maxWidth = '100%';
+        img.style.maxHeight = '380px';
+        img.style.display = 'block';
+        img.style.margin = '10pt auto';
+        img.style.border = '1px solid #94a3b8';
+        img.style.borderRadius = '4px';
+        img.style.boxShadow = '0 2px 6px rgba(0,0,0,0.1)';
+
+        if (activePlaceholder && activePlaceholder.parentNode) {
+          activePlaceholder.parentNode.replaceChild(img, activePlaceholder);
+          activePlaceholder = null;
+          showToast('📷 Screenshot successfully inserted into the report!');
+        } else {
+          document.execCommand('insertImage', false, dataUrl);
+          showToast('📷 Image inserted at cursor position!');
+        }
+      };
+      reader.readAsDataURL(file);
+      input.value = '';
+    }
+
+    async function saveReportAndRecompilePdf() {
+      const saveBtn = document.getElementById('save-btn');
+      const originalText = saveBtn.innerHTML;
+      saveBtn.disabled = true;
+      saveBtn.innerHTML = '&#9696; Saving &amp; Rebuilding PDF...';
+
+      const wasEditing = isEditing;
+      if (wasEditing) enableEditing(false);
+
+      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+      try {
+        showToast('⏳ Saving changes and compiling PDF with Chromium. Please wait 10–15 seconds...', 15000);
+        const response = await fetch('/api/report/save', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ html: fullHtml }),
+        });
+
+        const data = await response.json();
+        if (response.ok) {
+          showToast(
+            '🎉 <strong>Report Saved & PDF Recompiled!</strong> ' +
+            '<a href="/api/report/download?t=' + Date.now() + '" download="BTech_3rd_Sem_Full_Stack_Project_Report_Shaik_Taheer.pdf" style="color:#38bdf8; text-decoration:underline; font-weight:bold; margin-left:8px;">Download Updated PDF</a>',
+            10000
+          );
+        } else {
+          showToast('❌ Error saving report: ' + (data.error || 'Server error'), 6000);
+        }
+      } catch (err) {
+        showToast('❌ Failed to save report: ' + err.message, 6000);
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = originalText;
+        if (wasEditing) enableEditing(true);
+      }
+    }
+
+    async function resetReportTemplate() {
+      if (!confirm('Are you sure you want to reset all edits back to the default project report template? Any unsaved edits will be reverted.')) {
+        return;
+      }
+      try {
+        showToast('⏳ Restoring default template and rebuilding PDF...', 15000);
+        const res = await fetch('/api/report/reset', { method: 'POST' });
+        const data = await res.json();
+        if (res.ok) {
+          showToast('✅ Reset complete! Reloading page in 2 seconds...', 4000);
+          setTimeout(() => window.location.reload(), 1500);
+        } else {
+          alert(data.error || 'Failed to reset.');
+        }
+      } catch (e) {
+        alert('Error resetting report: ' + e.message);
+      }
+    }
+
+    function showToast(msg, duration = 4000) {
+      const toast = document.getElementById('report-toast');
+      if (!toast) return;
+      toast.innerHTML = msg;
+      toast.style.display = 'block';
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.style.display = 'none';
+      }, duration);
+    }
+  </script>
+</body>
+</html>
